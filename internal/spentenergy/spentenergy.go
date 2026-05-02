@@ -1,7 +1,7 @@
 package spentenergy
 
 import (
-	"errors"
+	"fmt"
 	"time"
 )
 
@@ -15,40 +15,58 @@ const (
 
 func WalkingSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
 	// TODO: реализовать функцию
-	if steps < 0 || weight <= 0 || height <= 0 || duration <= 0 {
-		return 0, errors.New("invalid input data")
+	if steps <= 0 {
+		return 0, fmt.Errorf("invalid steps")
+	}
+	if weight <= 0 {
+		return 0, fmt.Errorf("invalid weight")
+	}
+	if height <= 0 {
+		return 0, fmt.Errorf("invalid height")
+	}
+	if duration <= 0 {
+		return 0, fmt.Errorf("invalid duration")
 	}
 	speed := MeanSpeed(steps, height, duration)
-	minutes := duration.Minutes()
-	calories := (weight * speed * minutes) / minInH
-	calories *= walkingCaloriesCoefficient
+	calories := weight *
+		walkingCaloriesCoefficient *
+		speed *
+		float64(duration.Hours())
 	return calories, nil
 }
 
 func RunningSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
 	// TODO: реализовать функцию
-	if steps < 0 || weight <= 0 || height <= 0 || duration <= 0 {
-		return 0, errors.New("invalid input data")
+	if steps <= 0 {
+		return 0, fmt.Errorf("invalid steps")
+	}
+	if weight <= 0 {
+		return 0, fmt.Errorf("invalid weight")
+	}
+	if height <= 0 {
+		return 0, fmt.Errorf("invalid height")
+	}
+	if duration <= 0 {
+		return 0, fmt.Errorf("invalid duration")
 	}
 	speed := MeanSpeed(steps, height, duration)
-	minutes := duration.Minutes()
-	calories := (weight * speed * minutes) / minInH
+	const runningCaloriesCoefficient = 1.0
+	calories := weight * speed * runningCaloriesCoefficient * duration.Hours()
 	return calories, nil
 }
 
 func MeanSpeed(steps int, height float64, duration time.Duration) float64 {
 	// TODO: реализовать функцию
-	if steps < 0 || duration <= 0 {
+	if steps <= 0 || height <= 0 || duration <= 0 {
 		return 0
 	}
 	distance := Distance(steps, height)
-	hours := duration.Hours()
-	return distance / hours
+	return distance / duration.Hours()
 }
 
 func Distance(steps int, height float64) float64 {
 	// TODO: реализовать функцию
-	if steps < 0 || height <= 0 {
+	if steps <= 0 || height <= 0 {
 		return 0
 	}
 	stepLength := height * stepLengthCoefficient

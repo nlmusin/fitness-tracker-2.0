@@ -24,16 +24,19 @@ func (t *Training) Parse(datastring string) (err error) {
 	if len(data) != 3 {
 		return fmt.Errorf("invalid data format")
 	}
-	steps, err := strconv.Atoi(strings.TrimSpace(data[0]))
-	if err != nil {
-		return fmt.Errorf("invalid data format")
+	stepsStr := strings.TrimSpace(data[0])
+	typeStr := strings.TrimSpace(data[1])
+	durationStr := strings.TrimSpace(data[2])
+	steps, err := strconv.Atoi(stepsStr)
+	if err != nil || steps <= 0 {
+		return fmt.Errorf("invalid steps format")
 	}
-	duration, err := time.ParseDuration(strings.TrimSpace(data[2]))
-	if err != nil {
-		return fmt.Errorf("invalid data format")
+	duration, err := time.ParseDuration(durationStr)
+	if err != nil || duration <= 0 {
+		return fmt.Errorf("invalid duration format")
 	}
 	t.Steps = steps
-	t.TrainingType = strings.TrimSpace(data[1])
+	t.TrainingType = typeStr
 	t.Duration = duration
 	return nil
 }
@@ -66,7 +69,7 @@ func (t Training) ActionInfo() (string, error) {
 		return "", err
 	}
 	result := fmt.Sprintf(
-		"Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f",
+		"Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n",
 		t.TrainingType,
 		t.Duration.Hours(),
 		distance,

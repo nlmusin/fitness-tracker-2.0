@@ -23,13 +23,19 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	if len(data) != 2 {
 		return fmt.Errorf("invalid data format")
 	}
-	steps, err := strconv.Atoi(strings.TrimSpace(data[0]))
-	if err != nil {
+	if data[0] != strings.TrimSpace(data[0]) {
 		return fmt.Errorf("invalid steps format")
 	}
-	duration, err := time.ParseDuration(strings.TrimSpace(data[1]))
-	if err != nil {
+	if data[1] != strings.TrimSpace(data[1]) {
+		return fmt.Errorf("invalid duration format")
+	}
+	steps, err := strconv.Atoi(data[0])
+	if err != nil || steps <= 0 {
 		return fmt.Errorf("invalid steps format")
+	}
+	duration, err := time.ParseDuration(data[1])
+	if err != nil || duration <= 0 {
+		return fmt.Errorf("invalid duration format")
 	}
 	ds.Steps = steps
 	ds.Duration = duration
@@ -48,7 +54,7 @@ func (ds DaySteps) ActionInfo() (string, error) {
 		return "", err
 	}
 	result := fmt.Sprintf(
-		"Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.",
+		"Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.\n",
 		ds.Steps,
 		distance,
 		calories,
