@@ -26,11 +26,11 @@ func (t *Training) Parse(datastring string) (err error) {
 	}
 	steps, err := strconv.Atoi(strings.TrimSpace(data[0]))
 	if err != nil {
-		return fmt.Errorf("invalid steps format")
+		return fmt.Errorf("invalid data format")
 	}
 	duration, err := time.ParseDuration(strings.TrimSpace(data[2]))
 	if err != nil {
-		return fmt.Errorf("invalid steps format")
+		return fmt.Errorf("invalid data format")
 	}
 	t.Steps = steps
 	t.TrainingType = strings.TrimSpace(data[1])
